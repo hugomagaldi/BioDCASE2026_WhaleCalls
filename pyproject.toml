@@ -1,0 +1,17 @@
+[project]
+name = "biodcase-task2-whales"
+version = "0.1.0"
+description = "BioDCASE 2026 Task 2 whale-call detector with calibrated Swin/LEAF-like model and D-call wavelet verification."
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.0",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "soundfile>=0.12",
+  "tqdm>=4.66",
+  "scipy>=1.10",
+  "PyYAML>=6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

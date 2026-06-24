@@ -1,0 +1,72 @@
+# BioDCASE 2026 Task 2 metadata file
+
+submission:
+  label: SwinWaveD_Magaldi
+  name: SwinWaveD: Multi-resolution Swin Detection with Fine-label Calibration and Wavelet-ridge D-call Verification
+  abbreviation: SwinWaveD
+  authors:
+    - lastname: Magaldi
+      firstname: Hugo
+      email: hugo.magaldi@mnhn.fr
+      corresponding: true
+      affiliation:
+        abbreviation: MNHN
+        institute: Muséum National d'Histoire Naturelle
+        department: UMR 7206, Eco-anthropologie
+        location: Paris, France
+
+system:
+  description:
+    input_sampling_rate: 250
+    acoustic_features: learnable Gabor/PCEN multi-resolution time-frequency representation; Morlet CWT for D-call verification
+    noise_percentage: !!null
+    data_augmentation: random gain, additive Gaussian noise, small time shifts
+    embeddings: !!null
+    machine_learning_method: Swin Transformer, CNN fusion, sigmoid multi-label frame classifier, wavelet post-processing
+    external_data_usage: !!null
+    ensemble_method_subsystem_count: !!null
+    decision_making: !!null
+    post-processing: shifted-window averaging, moving-average smoothing 0.5s, fine-label thresholds, gap merging 0.5s, minimum duration 0.25s, temporal NMS, D-call Morlet wavelet-ridge verification
+  complexity:
+    total_parameters: 1108935
+    training_time:
+    model_size: best.pt checkpoint size 4.385 MB
+  source_code: https://github.com/hugomagaldi/BioDCASE2026_WhaleCalls
+  external_datasets:
+    - name: !!null
+      url: !!null
+      total_audio_length: !!null
+
+results:
+  validation_set:
+    overall:
+      F1: 0.397424
+      precision: 0.331801
+      recall: 0.495405
+      macro_F1: 0.358272
+    dataset_wise:
+      Casey2017:
+        F1: 0.360302
+        precision: 0.247897
+        recall: 0.659209
+      Kerguelen2014:
+        F1: 0.413384
+        precision: 0.423975
+        recall: 0.403310
+      Kerguelen2015:
+        F1: 0.408817
+        precision: 0.326881
+        recall: 0.545569
+    class_group_wise:
+      bmabz:
+        F1: 0.493924
+        precision: 0.418021
+        recall: 0.603508
+      d:
+        F1: 0.172421
+        precision: 0.118727
+        recall: 0.314776
+      bp:
+        F1: 0.408470
+        precision: 0.417470
+        recall: 0.399849
